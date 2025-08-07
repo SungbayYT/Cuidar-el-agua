@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaCare - Cuidemos Nuestro Recurso Más Valioso</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, #0066cc, #4da6ff);
+            padding: 1rem 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-item a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-item a:hover::before {
+            left: 100%;
+        }
+
+        .nav-item a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .section {
+            min-height: 100vh;
+            padding: 100px 2rem 50px;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0066cc 0%, #4da6ff 50%, #66b3ff 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300"><path fill="rgba(255,255,255,0.1)" d="M0,100 C150,200 350,0 500,100 C650,200 850,0 1000,100 L1000,300 L0,300 Z"/></svg>') repeat-x bottom;
+            animation: wave 10s infinite linear;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0px); }
+            100% { transform: translateX(-1000px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 4rem 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0066cc, #4da6ff, #66b3ff);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #0066cc;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #0066cc;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #0066cc, #4da6ff);
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .question {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9ff;
+            border-radius: 10px;
+            border-left: 4px solid #0066cc;
+        }
+
+        .question h4 {
+            color: #0066cc;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .option {
+            padding: 0.8rem;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            border-color: #0066cc;
+            background: #f0f8ff;
+        }
+
+        .option.selected {
+            border-color: #0066cc;
+            background: #0066cc;
+            color: white;
+        }
+
+        .quiz-button {
+            background: linear-gradient(135deg, #0066cc, #4da6ff);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 2rem auto;
+            box-shadow: 0 5px 15px rgba(0,102,204,0.3);
+        }
+
+        .quiz-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,102,204,0.4);
+        }
+
+        .quiz-result {
+            margin-top: 2rem;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: none;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .tip-card {
+            background: linear-gradient(135deg, #f0f8ff, #e6f3ff);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #0066cc;
+            transition: transform 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: scale(1.05);
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            min-width: 200px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #0066cc;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .impact-section {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: linear-gradient(135deg, #0066cc, #4da6ff);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        .water-drop {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            animation: drop 3s infinite linear;
+        }
+
+        @keyframes drop {
+            0% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">💧 AquaCare</div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#" onclick="showSection('home')">Inicio</a></li>
+                <li class="nav-item"><a href="#" onclick="showSection('importance')">Importancia</a></li>
+                <li class="nav-item"><a href="#" onclick="showSection('conservation')">Conservación</a></li>
+                <li class="nav-item"><a href="#" onclick="showSection('tips')">Consejos</a></li>
+                <li class="nav-item"><a href="#" onclick="showSection('impact')">Impacto</a></li>
+                <li class="nav-item"><a href="#" onclick="showSection('quiz')">Quiz</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Inicio -->
+    <section id="home" class="section hero active">
+        <div class="hero-content">
+            <div class="container">
+                <h1>Cuidemos Nuestro Recurso Más Valioso</h1>
+                <p>El agua es vida. Cada gota cuenta para un futuro sostenible.</p>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-number">71%</span>
+                        <div class="stat-label">de la Tierra es agua</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2.5%</span>
+                        <div class="stat-label">es agua dulce</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">0.3%</span>
+                        <div class="stat-label">es accesible</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Importancia -->
+    <section id="importance" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>¿Por Qué Es Importante el Agua?</h2>
+                <p>El agua es fundamental para toda forma de vida en nuestro planeta</p>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🌱 Vida y Supervivencia</h3>
+                    <p>El cuerpo humano está compuesto por aproximadamente 60% de agua. Necesitamos agua para mantener la temperatura corporal, transportar nutrientes, eliminar desechos y lubricar articulaciones. Sin agua, no podríamos sobrevivir más de unos pocos días.</p>
+                </div>
+                <div class="card">
+                    <h3>🌾 Agricultura y Alimentación</h3>
+                    <p>La agricultura consume el 70% del agua dulce mundial. Es esencial para el crecimiento de cultivos que alimentan a la población mundial. El riego eficiente es crucial para la seguridad alimentaria global y la sostenibilidad agrícola.</p>
+                </div>
+                <div class="card">
+                    <h3>🏭 Industria y Economía</h3>
+                    <p>Las industrias utilizan agua para procesos de manufactura, enfriamiento, limpieza y generación de energía. La disponibilidad de agua afecta directamente el desarrollo económico y la ubicación de industrias.</p>
+                </div>
+                <div class="card">
+                    <h3>🌍 Ecosistemas</h3>
+                    <p>Los ecosistemas acuáticos albergan innumerables especies. Los humedales, ríos y océanos regulan el clima, purifican el agua y proporcionan hábitats críticos para la biodiversidad mundial.</p>
+                </div>
+                <div class="card">
+                    <h3>🏥 Salud Pública</h3>
+                    <p>El acceso a agua limpia previene enfermedades como cólera, disentería y tifoidea. La higiene básica con agua potable reduce significativamente la mortalidad infantil y mejora la calidad de vida.</p>
+                </div>
+                <div class="card">
+                    <h3>⚡ Energía</h3>
+                    <p>La generación de energía hidroeléctrica proporciona electricidad limpia y renovable. Además, muchas plantas de energía requieren agua para enfriamiento, conectando el agua con la seguridad energética.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Conservación -->
+    <section id="conservation" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Métodos de Conservación</h2>
+                <p>Estrategias efectivas para preservar nuestros recursos hídricos</p>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>💧 Captación de Agua de Lluvia</h3>
+                    <p>Sistema que recolecta y almacena agua de lluvia para uso doméstico, riego o recarga de acuíferos. Incluye techos, canaletas, tanques de almacenamiento y sistemas de filtración básica.</p>
+                </div>
+                <div class="card">
+                    <h3>♻️ Reciclaje y Reutilización</h3>
+                    <p>Tratamiento de aguas residuales para su reutilización en agricultura, industria o uso doméstico no potable. Las aguas grises pueden reutilizarse para riego de jardines y descarga de inodoros.</p>
+                </div>
+                <div class="card">
+                    <h3>🌿 Jardinería Sostenible</h3>
+                    <p>Uso de plantas nativas que requieren menos riego, sistemas de goteo, mulching para retener humedad, y diseño de jardines que aprovechan la lluvia natural efectivamente.</p>
+                </div>
+                <div class="card">
+                    <h3>🔧 Tecnología Eficiente</h3>
+                    <p>Instalación de dispositivos de bajo flujo, sensores de humedad para riego automático, inodoros de doble descarga, y sistemas inteligentes de gestión del agua en edificios.</p>
+                </div>
+                <div class="card">
+                    <h3>🏞️ Protección de Cuencas</h3>
+                    <p>Conservación de bosques y humedales que actúan como esponjas naturales, regulan el flujo de agua, previenen la erosión y mantienen la calidad del agua en las fuentes.</p>
+                </div>
+                <div class="card">
+                    <h3>📊 Gestión Inteligente</h3>
+                    <p>Uso de tecnología IoT para monitoreo en tiempo real, detección temprana de fugas, medidores inteligentes, y sistemas de alerta que optimizan el uso y distribución del agua.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Consejos -->
+    <section id="tips" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Consejos Prácticos para el Hogar</h2>
+                <p>Pequeñas acciones que hacen una gran diferencia</p>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h4>🚿 En el Baño</h4>
+                    <p>Toma duchas más cortas (máximo 5 minutos), cierra la llave mientras te enjabonas, instala regaderas de bajo flujo y repara fugas inmediatamente.</p>
+                </div>
+                <div class="tip-card">
+                    <h4>🍽️ En la Cocina</h4>
+                    <p>Lava platos en un recipiente con agua, no bajo el chorro directo. Usa el lavavajillas solo cuando esté lleno y descongela alimentos de manera natural.</p>
+                </div>
+                <div class="tip-card">
+                    <h4>👕 Lavandería</h4>
+                    <p>Lava ropa solo con cargas completas, usa agua fría cuando sea posible y considera reutilizar toallas y ropa que no esté realmente sucia.</p>
+                </div>
+                <div class="tip-card">
+                    <h4>🚽 Inodoro</h4>
+                    <p>No uses el inodoro como basurero, instala un inodoro de doble descarga o coloca una botella llena de agua en el tanque para reducir el volumen.</p>
+                </div>
+                <div class="tip-card">
+                    <h4>🌱 Jardín</h4>
+                    <p>Riega en las mañanas tempranas o al atardecer, usa sistemas de goteo, planta especies nativas y cubre el suelo con mulch.</p>
+                </div>
+                <div class="tip-card">
+                    <h4>🔍 Detección</h4>
+                    <p>Revisa regularmente grifos, tuberías e inodoros en busca de fugas. Una gota por segundo puede desperdiciar más de 3,000 litros al año.</p>
+                </div>
+                <div class="tip-card">
+                    <h4>🥤 Consumo</h4>
+                    <p>Bebe agua del grifo en lugar de embotellada, usa jarras de vidrio para almacenar agua fría en el refrigerador y evita desperdicios.</p>
+                </div>
+                <div class="tip-card">
+                    <h4>🧹 Limpieza</h4>
+                    <p>Usa escobas en lugar de mangueras para limpiar patios, lava el auto con cubetas y esponjas, y recicla agua de lluvia para limpieza exterior.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Impacto -->
+    <section id="impact" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Impacto de la Crisis del Agua</h2>
+                <p>Entendiendo las consecuencias de la escasez hídrica</p>
+            </div>
+            
+            <div class="impact-section">
+                <h3>🚨 Estadísticas Alarmantes</h3>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-number">2.2B</span>
+                        <div class="stat-label">Personas sin agua potable</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.2B</span>
+                        <div class="stat-label">Sin saneamiento seguro</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">297,000</span>
+                        <div class="stat-label">Niños mueren anualmente</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🌡️ Cambio Climático</h3>
+                    <p>El calentamiento global altera los patrones de precipitación, intensifica sequías e inundaciones, y acelera el derretimiento de glaciares que son fuentes importantes de agua dulce para millones de personas.</p>
+                </div>
+                <div class="card">
+                    <h3>👥 Desplazamiento Poblacional</h3>
+                    <p>La escasez de agua fuerza migraciones masivas, especialmente en África y Medio Oriente. Se estima que 700 millones de personas podrían verse obligadas a migrar por escasez de agua para 2030.</p>
+                </div>
+                <div class="card">
+                    <h3>⚔️ Conflictos</h3>
+                    <p>La competencia por recursos hídricos limitados genera tensiones entre países, comunidades y sectores. Los "conflictos del agua" son cada vez más comunes en regiones áridas.</p>
+                </div>
+                <div class="card">
+                    <h3>💰 Impacto Económico</h3>
+                    <p>La escasez de agua reduce la productividad agrícola, limita el desarrollo industrial y aumenta los costos de salud pública, afectando especialmente a los países en desarrollo.</p>
+                </div>
+                <div class="card">
+                    <h3>🏥 Salud Pública</h3>
+                    <p>El agua contaminada causa enfermedades diarreicas, hepatitis, cólera y parasitosis. Las mujeres y niños son los más afectados, especialmente en comunidades rurales pobres.</p>
+                </div>
+                <div class="card">
+                    <h3>🌾 Seguridad Alimentaria</h3>
+                    <p>La falta de agua para riego amenaza la producción de alimentos. Se necesitan 2,000-5,000 litros de agua para producir los alimentos que consume una persona diariamente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Quiz -->
+    <section id="quiz" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Quiz: ¿Cuánto Sabes sobre el Cuidado del Agua?</h2>
+                <p>Pon a prueba tus conocimientos sobre conservación hídrica</p>
+            </div>
+            <div class="quiz-container">
+                <div class="question">
+                    <h4>1. ¿Qué porcentaje del agua mundial es dulce y accesible para consumo humano?</h4>
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 0, 'a')">a) 10%</div>
+                        <div class="option" onclick="selectOption(this, 0, 'b')">b) 3%</div>
+                        <div class="option correct" onclick="selectOption(this, 0, 'c')">c) 0.3%</div>
+                        <div class="option" onclick="selectOption(this, 0, 'd')">d) 25%</div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>2. ¿Cuántos litros de agua se necesitan aproximadamente para producir una hamburguesa?</h4>
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 1, 'a')">a) 50 litros</div>
+                        <div class="option" onclick="selectOption(this, 1, 'b')">b) 500 litros</div>
+                        <div class="option correct" onclick="selectOption(this, 1, 'c')">c) 2,400 litros</div>
+                        <div class="option" onclick="selectOption(this, 1, 'd')">d) 10,000 litros</div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>3. ¿Cuál es la actividad doméstica que más agua consume?</h4>
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 2, 'a')">a) Lavar platos</div>
+                        <div class="option correct" onclick="selectOption(this, 2, 'b')">b) Ducharse y bañarse</div>
+                        <div class="option" onclick="selectOption(this, 2, 'c')">c) Lavar ropa</div>
+                        <div class="option" onclick="selectOption(this, 2, 'd')">d) Regar plantas</div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>4. ¿Cuánta agua puede ahorrar una persona al reducir su ducha de 10 a 5 minutos?</h4>
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 3, 'a')">a) 10 litros por ducha</div>
+                        <div class="option correct" onclick="selectOption(this, 3, 'b')">b) 50 litros por ducha</div>
+                        <div class="option" onclick="selectOption(this, 3, 'c')">c) 100 litros por ducha</div>
+                        <div class="option" onclick="selectOption(this, 3, 'd')">d) 200 litros por ducha</div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>5. ¿Qué sector consume más agua a nivel mundial?</h4>
+                    <div class="options">
+                        <div class="option correct" onclick="selectOption(this, 4, 'a')">a) Agricultura (70%)</div>
+                        <div class="option" onclick="selectOption(this, 4, 'b')">b) Industria (50%)</div>
+                        <div class="option" onclick="selectOption(this, 4, 'c')">c) Uso doméstico (40%)</div>
+                        <div class="option" onclick="selectOption(this, 4, 'd')">d) Servicios públicos (30%)</div>
+                    </div>
+                </div>
+
+                <button class="quiz-button" onclick="submitQuiz()">Ver Resultados</button>
+                
+                <div id="quiz-result" class="quiz-result"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let selectedAnswers = {};
+        const correctAnswers = ['c', 'c', 'b', 'b', 'a'];
+        
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Cerrar menú móvil si está abierto
+            document.querySelector('.nav-menu').classList.remove('active');
+            
+            // Crear efecto de gotas de agua en la sección hero
+            if (sectionId === 'home') {
+                createWaterDrops();
+            }
+        }
+        
+        function toggleMenu() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        }
+        
+        function selectOption(element, questionIndex, answer) {
+            // Remover selección previa de esta pregunta
+            element.parentNode.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Seleccionar la nueva opción
+            element.classList.add('selected');
+            selectedAnswers[questionIndex] = answer;
+        }
+        
+        function submitQuiz() {
+            if (Object.keys(selectedAnswers).length !== 5) {
+                alert('Por favor responde todas las preguntas antes de ver los resultados.');
+                return;
+            }
+            
+            let score = 0;
+            let resultHTML = '<h3>Resultados del Quiz</h3><div style="text-align: left; margin-top: 20px;">';
+            
+            for (let i = 0; i < 5; i++) {
+                const isCorrect = selectedAnswers[i] === correctAnswers[i];
+                if (isCorrect) score++;
+                
+                resultHTML += `<div style="margin-bottom: 15px; padding: 10px; border-radius: 5px; ${isCorrect ? 'background: #d4edda; border-left: 4px solid #28a745;' : 'background: #f8d7da; border-left: 4px solid #dc3545;'}">`;
+                resultHTML += `<strong>Pregunta ${i + 1}:</strong> ${isCorrect ? '✅ Correcta' : '❌ Incorrecta'}<br>`;
+                resultHTML += `Tu respuesta: ${selectedAnswers[i].toUpperCase()} | Respuesta correcta: ${correctAnswers[i].toUpperCase()}`;
+                resultHTML += `</div>`;
+            }
+            
+            resultHTML += '</div>';
+            
+            let message = '';
+            let color = '';
+            
+            if (score === 5) {
+                message = '🏆 ¡Excelente! Eres un experto en conservación del agua.';
+                color = '#28a745';
+            } else if (score >= 3) {
+                message = '👍 ¡Bien! Tienes buenos conocimientos sobre el cuidado del agua.';
+                color = '#17a2b8';
+            } else {
+                message = '📚 Necesitas aprender más sobre conservación del agua. ¡Sigue explorando!';
+                color = '#ffc107';
+            }
+            
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.innerHTML = `
+                <div style="background: ${color}; color: white; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                    <h3>Puntuación: ${score}/5</h3>
+                    <p style="margin: 0; font-size: 1.1em;">${message}</p>
+                </div>
+                ${resultHTML}
+                <div style="margin-top: 20px; padding: 15px; background: #e3f2fd; border-radius: 8px;">
+                    <h4 style="color: #0066cc; margin-bottom: 10px;">💡 ¿Sabías que...?</h4>
+                    <p style="margin: 0; text-align: left;">
+                        • Una fuga pequeña puede desperdiciar más de 34,000 litros de agua al año<br>
+                        • Cerrar la llave mientras te cepillas los dientes ahorra hasta 25 litros cada vez<br>
+                        • Las plantas nativas requieren hasta 50% menos agua que las especies exóticas<br>
+                        • Un inodoro de bajo flujo puede ahorrar hasta 67,000 litros de agua al año
+                    </p>
+                </div>
+            `;
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function createWaterDrops() {
+            const hero = document.querySelector('.hero');
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const drop = document.createElement('div');
+                    drop.classList.add('water-drop');
+                    drop.style.left = Math.random() * 100 + '%';
+                    drop.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    hero.appendChild(drop);
+                    
+                    setTimeout(() => {
+                        if (drop.parentNode) {
+                            drop.remove();
+                        }
+                    }, 5000);
+                }, i * 600);
+            }
+        }
+        
+        // Efectos adicionales al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            createWaterDrops();
+            
+            // Animación de números en estadísticas
+            const animateNumbers = () => {
+                const statNumbers = document.querySelectorAll('.stat-number');
+                statNumbers.forEach(stat => {
+                    const text = stat.textContent;
+                    if (text.includes('%')) {
+                        const num = parseInt(text);
+                        animateValue(stat, 0, num, 2000, '%');
+                    } else if (text.includes('B')) {
+                        const num = parseFloat(text);
+                        animateValue(stat, 0, num, 2000, 'B');
+                    } else if (text.includes(',')) {
+                        const num = parseInt(text.replace(',', ''));
+                        animateValue(stat, 0, num, 2000, '', true);
+                    }
+                });
+            };
+            
+            const animateValue = (element, start, end, duration, suffix = '', addComma = false) => {
+                const range = end - start;
+                const increment = range / (duration / 16);
+                let current = start;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= end) {
+                        current = end;
+                        clearInterval(timer);
+                    }
+                    
+                    let displayValue = Math.floor(current);
+                    if (addComma) {
+                        displayValue = displayValue.toLocaleString();
+                    }
+                    element.textContent = displayValue + suffix;
+                }, 16);
+            };
+            
+            // Observer para animar cuando la sección sea visible
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && entry.target.id === 'home') {
+                        animateNumbers();
+                    }
+                });
+            });
+            
+            observer.observe(document.getElementById('home'));
+            
+            // Smooth scroll para navegación
+            document.querySelectorAll('.nav-item a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                });
+            });
+        });
+        
+        // Efecto parallax simple para el hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero && hero.classList.contains('active')) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+        
+        // Detectar cambio de tamaño de ventana para menú responsive
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                document.querySelector('.nav-menu').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
